@@ -1,0 +1,133 @@
+services:
+  - type: web
+    name: nexus-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    healthCheckPath: /api/health
+    envVars:
+      - key: API_HOST
+        value: 0.0.0.0
+      - key: FRONTEND_ORIGIN
+        value: https://nexus-nexus-aa77.vercel.app
+      - key: MSSQL_DRIVER
+        value: ODBC Driver 18 for SQL Server
+      - key: MSSQL_SERVER
+        sync: false
+      - key: MSSQL_DATABASE
+        sync: false
+      - key: MSSQL_USERNAME
+        sync: false
+      - key: MSSQL_PASSWORD
+        sync: false
+      - key: MSSQL_ENCRYPT
+        value: "yes"
+      - key: MSSQL_TRUST_SERVER_CERTIFICATE
+        value: "no"
+      - key: MSSQL_APPLICATION_NAME
+        value: Nexus
+      - key: MSSQL_CONNECTION_TIMEOUT
+        value: "15"
+      - key: DATASOURCE_ENCRYPTION_KEY
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: DJANGO_DEBUG
+        value: "false"
+      - key: DJANGO_ALLOWED_HOSTS
+        value: .onrender.com
+      - key: DJANGO_SECURE_SSL_REDIRECT
+        value: "true"
+      - key: DJANGO_COOKIE_SAMESITE
+        value: None
+      - key: CSRF_TRUSTED_ORIGINS
+        value: https://nexus-nexus-aa77.vercel.app
+  - type: worker
+    name: nexus-site24x7-collector
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python manage.py run_site24x7_sync
+    envVars:
+      - key: MSSQL_DRIVER
+        value: ODBC Driver 18 for SQL Server
+      - key: MSSQL_SERVER
+        sync: false
+      - key: MSSQL_DATABASE
+        sync: false
+      - key: MSSQL_USERNAME
+        sync: false
+      - key: MSSQL_PASSWORD
+        sync: false
+      - key: MSSQL_ENCRYPT
+        value: "yes"
+      - key: MSSQL_TRUST_SERVER_CERTIFICATE
+        value: "no"
+      - key: MSSQL_APPLICATION_NAME
+        value: Nexus
+      - key: MSSQL_CONNECTION_TIMEOUT
+        value: "15"
+      - key: DATASOURCE_ENCRYPTION_KEY
+        sync: false
+      - key: DJANGO_SECRET_KEY
+        generateValue: true
+      - key: SITE24X7_SYNC_INTERVAL_SECONDS
+        value: "60"
+  - type: cron
+    name: nexus-metrics-retention
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: ./backend
+    dockerCommand: python manage.py purge_expired_metrics --batch-size 5000
+    schedule: "0 3 * * *"
+    envVars:
+      - key: MSSQL_DRIVER
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_DRIVER
+      - key: MSSQL_SERVER
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_SERVER
+      - key: MSSQL_DATABASE
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_DATABASE
+      - key: MSSQL_USERNAME
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_USERNAME
+      - key: MSSQL_PASSWORD
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_PASSWORD
+      - key: MSSQL_ENCRYPT
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_ENCRYPT
+      - key: MSSQL_TRUST_SERVER_CERTIFICATE
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_TRUST_SERVER_CERTIFICATE
+      - key: MSSQL_APPLICATION_NAME
+        value: Nexus-Retention
+      - key: MSSQL_CONNECTION_TIMEOUT
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: MSSQL_CONNECTION_TIMEOUT
+      - key: DJANGO_SECRET_KEY
+        fromService:
+          type: web
+          name: nexus-api
+          envVarKey: DJANGO_SECRET_KEY
+      - key: DJANGO_DEBUG
+        value: "false"
+
