@@ -1,0 +1,86 @@
+.nexus-auth-page {
+  --auth-ink: #10243a;
+  --auth-muted: #53657b;
+  --auth-border: #dce5ef;
+  --auth-blue: #006194;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  padding: 26px clamp(18px, 5vw, 64px) 18px;
+  background:
+    radial-gradient(circle at 28% 42%, rgba(0, 97, 148, 0.075), transparent 24rem),
+    radial-gradient(circle at 76% 68%, rgba(0, 105, 72, 0.06), transparent 22rem),
+    #f6f8fc;
+  color: var(--auth-ink);
+  font-family: Geist, 'Plus Jakarta Sans', Inter, 'Segoe UI', sans-serif;
+}
+.nexus-auth-header, .nexus-auth-footer {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.nexus-auth-brand { display: inline-flex; align-items: center; gap: 10px; color: var(--auth-ink); text-decoration: none; }
+.nexus-auth-brand-icon { display: grid; width: 34px; height: 34px; place-items: center; border-radius: 7px; color: #fff; background: var(--auth-blue); font-size: 1.25rem; }
+.nexus-auth-brand > span:last-child { display: flex; align-items: baseline; gap: 6px; }
+.nexus-auth-brand strong { font-size: 0.9rem; letter-spacing: 0.04em; }
+.nexus-auth-brand small { padding: 2px 4px; color: var(--auth-blue); background: #e7f3fa; font-size: 0.52rem; font-weight: 700; letter-spacing: 0.05em; }
+.nexus-auth-home-link { color: var(--auth-muted); font-size: 0.78rem; text-decoration: none; }
+.nexus-auth-home-link:hover, .nexus-auth-switch a { color: var(--auth-blue); }
+.nexus-auth-card {
+  position: relative;
+  width: min(424px, 100%);
+  margin: auto;
+  padding: 25px 27px 22px;
+  border: 1px solid #dce5ef;
+  border-top: 1px solid #dce5ef;
+  border-radius: 7px;
+  background: rgba(255, 255, 255, 0.97);
+  box-shadow: 0 22px 60px rgba(20, 43, 69, 0.11);
+}
+.nexus-auth-card-brand { display: grid; width: 34px; height: 34px; margin: 0 auto 9px; place-items: center; border-radius: 5px; color: var(--auth-blue); background: #edf5fb; font-size: 1.12rem; }
+.nexus-auth-eyebrow { margin: 0; color: var(--auth-blue); font-size: 0.59rem; font-weight: 750; letter-spacing: 0.12em; text-align: center; }
+.nexus-auth-card h1 { margin: 5px 0 5px; color: var(--auth-ink); font-size: 1.4rem; font-weight: 700; letter-spacing: -0.035em; text-align: center; }
+.nexus-auth-description { max-width: 340px; margin: 0 auto 17px; color: var(--auth-muted); font-size: 0.74rem; line-height: 1.55; text-align: center; }
+.nexus-auth-notice { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; margin: 0 0 13px; padding: 9px 10px; border: 1px solid; border-radius: 5px; font-size: 0.73rem; line-height: 1.45; }
+.nexus-auth-notice.error { border-color: #fecdd3; color: #9f1239; background: #fff1f2; }
+.nexus-auth-notice.success { border-color: #a7f3d0; color: #065f46; background: #ecfdf5; }
+.nexus-auth-notice button { padding: 0; border: 0; color: inherit; background: transparent; font-size: 1.05rem; line-height: 1; cursor: pointer; }
+.nexus-auth-form { display: grid; gap: 7px; }
+.nexus-auth-form > label, .nexus-auth-password-label label { color: #334155; font-size: 0.72rem; font-weight: 650; }
+.nexus-auth-form input { width: 100%; height: 40px; padding: 0 11px; border: 1px solid var(--auth-border); border-radius: 5px; outline: none; color: #0f172a; background: #fff; font: inherit; font-size: 0.78rem; }
+.nexus-auth-form input::placeholder { color: #94a3b8; }
+.nexus-auth-form input:focus { border-color: #1680b1; box-shadow: 0 0 0 3px rgba(0, 97, 148, 0.12); }
+.nexus-auth-password-label { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-top: 5px; }
+.nexus-auth-password-label span { color: #64748b; font-size: 0.62rem; }
+.nexus-auth-password-field { position: relative; }
+.nexus-auth-password-field input { padding-right: 52px; }
+.nexus-auth-password-field button { position: absolute; top: 50%; right: 8px; transform: translateY(-50%); padding: 4px; border: 0; color: var(--auth-blue); background: transparent; font-size: 0.66rem; font-weight: 650; cursor: pointer; }
+.nexus-auth-submit { display: flex; align-items: center; justify-content: center; gap: 8px; width: 100%; min-height: 41px; margin-top: 10px; border: 0; border-radius: 5px; color: #fff; background: var(--auth-blue); box-shadow: 0 6px 14px rgba(0, 97, 148, 0.16); font: inherit; font-size: 0.78rem; font-weight: 700; cursor: pointer; }
+.nexus-auth-submit:hover { background: #004b73; }
+.nexus-auth-divider { display: flex; align-items: center; gap: 10px; margin: 17px 0 11px; color: #64748b; font-size: 0.56rem; font-weight: 650; letter-spacing: 0.09em; }
+.nexus-auth-divider::before, .nexus-auth-divider::after { height: 1px; flex: 1; background: #e2e8f0; content: ''; }
+.nexus-auth-security { display: flex; align-items: center; gap: 8px; padding: 9px; border: 1px solid #e1ebf3; border-radius: 5px; background: #f7fbff; }
+.nexus-auth-security-mark { display: grid; width: 18px; height: 18px; flex: 0 0 auto; place-items: center; border-radius: 50%; color: #006948; background: #d9f4e9; font-size: 0.65rem; font-weight: 800; }
+.nexus-auth-security p { margin: 0; color: var(--auth-muted); font-size: 0.65rem; line-height: 1.45; }
+.nexus-auth-switch { margin: 15px 0 0; color: var(--auth-muted); font-size: 0.72rem; text-align: center; }
+.nexus-auth-switch a { font-weight: 700; text-decoration: none; }
+.nexus-auth-switch a:hover { text-decoration: underline; }
+.nexus-auth-footer { color: #718096; font-size: 0.61rem; }
+@media (max-width: 520px) {
+  .nexus-auth-page { padding: 17px 14px 14px; }
+  .nexus-auth-card { padding: 22px 19px 18px; }
+  .nexus-auth-footer { align-items: flex-start; flex-direction: column; gap: 5px; }
+}
+.nexus-auth-card::before {
+  position: absolute;
+  top: -1px;
+  right: -1px;
+  left: -1px;
+  height: 2px;
+  border-radius: 7px 7px 0 0;
+  background: linear-gradient(90deg, #006194 0 70%, #00865f 70% 100%);
+  content: '';
+}
